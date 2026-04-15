@@ -1,10 +1,17 @@
-import express from "express";
-import { Vehiculo } from "./vehiculo.js";
-import { Inventario } from "./inventario.js";
+import express from "express"
+import cors from "cors"
+import path from "path"
+import { fileURLToPath } from "url"
+import { Vehiculo } from "./vehiculo.js"
+import { Inventario } from "./inventario.js"
 
-const app = express();
-app.use(cors());
-app.use(express.json());
+const __filename = fileURLToPath(import.meta.url)
+const __dirname  = path.dirname(__filename)
+
+const app = express()
+app.use(cors())
+app.use(express.json())
+app.use(express.static(path.join(__dirname, "public")))
 
 let vehiculoNuevo = new Vehiculo(123, "Toyota", "Yaris");
 let inventarioNuevo = new Inventario();
@@ -15,7 +22,7 @@ app.get("/", (req, res) => {
 });
 
 app.get("/vehiculo", (req, res) => {
-    res.json(inventarioNuevo);
+    res.json(inventarioNuevo.vehiculos);
 });
 
 app.get("/vehiculo/:placa", (req, res) => {

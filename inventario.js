@@ -1,36 +1,23 @@
 export class Inventario {
-    constructor(){
+    constructor() {
         this.vehiculos = []
     }
 
-    agregarVehiculo(vehiculo){
-        this.vehiculos.push(vehiculo);
+    agregarVehiculo(vehiculo) {
+        this.vehiculos.push(vehiculo)
     }
 
-    buscarVehiculo(placa){
-        return this.vehiculos.find(vehiculo => vehiculo.placa == placa);
+    buscarVehiculo(placa) {
+        return this.vehiculos.find(v => v.placa === placa)
     }
 
-    eliminarVehiculo(placa){
-        let indice = 0;
-        while (this.vehiculos[indice].placa =! placa) {
-            indice++;
-        }
-        let temp = this.vehiculos[indice];
-        this.vehiculos.splice(indice, 1);
-        return temp;
+    eliminarVehiculo(placa) {
+        const indice = this.vehiculos.findIndex(v => v.placa === placa)
+        if (indice === -1) return null  // maneja placa inexistente
+        return this.vehiculos.splice(indice, 1)[0]
     }
 
-    listarVehiculos(){
-        let lista = "";
-        let indice = 0;
-        while (this.vehiculos.length > indice) {
-            lista = `Placa : ${this.vehiculos[i].placa}
-            Marca : ${this.vehiculos[i].marca}
-            Modelo : ${this.vehiculos[i].modelo}
-            `;
-            indice++;
-        }
-        return lista;
+    listarVehiculos() {
+        return this.vehiculos
     }
 }

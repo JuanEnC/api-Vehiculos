@@ -1,78 +1,135 @@
+<!DOCTYPE html>
 <html>
-  <head>
-    <title>Formulario</title>
-  </head>
-  <body>
-    <form>
-      <label for="placa">Placa:</label>
-      <input type="text" id="placa" name="placa" />
-      <br />
-      <label for="marca">Marca:</label>
-      <input type="text" id="marca" name="marca" />
-      <br />
-      <label for="modelo">Modelo:</label>
-      <textarea id="modelo" name="modelo"></textarea>
-      <br />
-      <button type="button" id="btnAgregar"></button>
-      <button type="button" id="btnListar"></button>
 
-      <div id="listado"></div>
-      <div id="detalles"></div>
-    </form>
-    <script>
-      const btnAgregar = document.getElementById("btnAgregar");
-      btnAgregar.addEventListener("click", () => {
-        let placa = document.getElementById("placa").value;
-        let marca = document.getElementById("marca").value;
-        let modelo = document.getElementById("modelo").value;
-        let apiURL = "http://localhost:3000/vehiculo";
-        let mensaje = "";
-        let divDetalles = document.getElementById("detalles");
+<head>
+  <title>Formulario</title>
+</head>
 
-        fetch(apiURL, {
-          method: "POST",
-          body: JSON.stringify({
-            placa: placa,
-            marca: marca,
-            modelo: modelo,
-          }),
-          headers: {
-            "Content-type": "application/json; charset=UTF-8",
-          },
+<body>
+  <form>
+    <label for="txtPlaca">Placa:</label>
+    <input type="text" id="txtPlaca" name="placa" />
+    <br />
+    <label for="txtMarca">Marca:</label>
+    <input type="text" id="txtMarca" name="marca" />
+    <br />
+    <label for="txtModelo">Modelo:</label>
+    <input type="text" id="txtModelo" name="modelo" />
+    <br />
+    <button type="button" id="btnAgregar"> Agregar </button>
+    <button type="button" id="btnListar"> Listar </button>
+    <button type="button" id="btnBuscar"> Buscar </button>
+    <button type="button" id="btnEliminar"> Eliminar </button>
+    <br>
+    <button type="button" id="btnLimpiar"> Limpiar </button>
+
+    <div id="listado"></div>
+    <div id="detalles"></div>
+  </form>
+
+  <script>
+    const API_URL = "http://localhost:3000/vehiculo";
+
+    const txtPlaca = document.getElementById("txtPlaca");
+    const txtMarca = document.getElementById("txtMarca");
+    const txtModelo = document.getElementById("txtModelo");
+    const divListado = document.getElementById("listado");
+    const divDetalles = document.getElementById("detalles");
+
+    function getInputs() {
+      return {
+        placa: txtPlaca.value,
+        marca: txtMarca.value,
+        modelo: txtModelo.value,
+      };
+    }
+
+    function mostrar(msg) {
+      divDetalles.textContent = JSON.stringify(msg, null, 2);
+    }
+
+    const btnAgregar = document.getElementById("btnAgregar");
+    btnAgregar.addEventListener("click", () => {
+      const { placa, marca, modelo } = getInputs();
+
+      fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json; charset=UTF-8" },
+        body: JSON.stringify({ placa, marca, modelo }),
+      })
+        .then((response) => response.json())
+        .then((json) => mostrar(json))
+        .catch((err) => mostrar({ error: err.message }));
+    });
+
+    const btnListar = document.getElementById("btnListar");
+    btnListar.addEventListener("click", () => {
+      fetch(API_URL)
+        .then((response) => response.json())
+        .then((vehiculos) => {
+          let texto = "";
+          vehiculos.forEach((vehiculo) => {
+            texto += `
+              <div class="card">
+                <div class="card-header">${vehiculo.placa}</div>
+                <div class="card-body">
+                  <h5 class="card-title">${vehiculo.marca}</h5>
+                  <p class="card-text">${vehiculo.modelo}</p>
+                </div>
+              </div><br>
+            `;
+          });
+          divListado.innerHTML = texto;
+        })
+        .catch((err) => mostrar({ error: err.message }));
+    });
+
+    const btnBuscar = document.getElementById("btnBuscar");
+    btnBuscar.addEventListener("click", () => {
+      const { placa } = getInputs();
+      if (!placa) {
+        mostrar("Ingresa una placa")
+      } else {
+        fetch(`${API_URL}/${placa}`)
+          .then((response) => response.json())
+          .then((vehiculo) => {
+            txtMarca.value = vehiculo.marca;
+            txtModelo.value = vehiculo.modelo;
+            mostrar(vehiculo);
+          })
+          .catch((err) => mostrar({ error: err.message }));
+      }
+    });
+
+    const btnEliminar = document.getElementById("btnEliminar");
+    btnEliminar.addEventListener("click", () => {
+      const { placa } = getInputs();
+
+      if (!placa) {
+        mostrar("Ingresa una placa")
+      } else {
+        fetch(`${API_URL}/${placa}`, {
+          method: "DELETE",
         })
           .then((response) => response.json())
           .then((json) => {
-            console.log(json);
-            divDetalles.innerHTML += response;
-          });
-      });
+            divListado.innerHTML = "";
+            txtPlaca.
+              mostrar(json);
+          })
+          .catch((err) => mostrar({ error: err.message }));
+      }
+    });
 
-      const btnListar = document.getElementById("btnListar");
-      btnListar.addEventListener("click", () => {
-        let apiURL = "http://localhost:3000/vehiculo";
-        let texto = "";
-        let divDetalles = document.getElementById("detalles");
-        let divListado = document.getElementById("listado");
-        fetch(apiURL)
-          .then((response) => response.json())
-          .then((vehiculos) => {
-            console.log(json);
-            divDetalles.innerHTML += response;
-            vehiculos.forEach((vehiculo) => {
-              texto += `
-                    <div class="card">
-                        <div class="card-header">${comentario.name}</div>
-                            <div class="card-body">
-                                <h5 class="card-title">${comentario.email}</h5>
-                                <p class="card-text">${comentario.body}</p>
-                            </div>
-                        </div>
-                    </div><br>
-                `;
-            });
-            divListado.innerHTML += texto;
-          });
-      });
-    </script>
-  </body>
+    const btnLimpiar = document.getElementById("btnLimpiar");
+    btnLimpiar.addEventListener("click", () => {
+      txtPlaca.value = "";
+      txtMarca.value = "";
+      txtModelo.value = "";
+      divListado.innerHTML = "";
+      divDetalles.innerHTML = "";
+    });
+  </script>
+</body>
+
 </html>
