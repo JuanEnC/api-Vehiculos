@@ -13,9 +13,7 @@ app.use(cors())
 app.use(express.json())
 app.use(express.static(path.join(__dirname, "public")))
 
-let vehiculoNuevo = new Vehiculo(123, "Toyota", "Yaris");
 let inventarioNuevo = new Inventario();
-inventarioNuevo.agregarVehiculo(vehiculoNuevo);
 
 app.get("/", (req, res) => {
     res.json({ message: "Api Funcionando" });
