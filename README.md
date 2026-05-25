@@ -1,8 +1,8 @@
-# 🚗 API REST de Gestión de Vehículos
+#  API REST de Gestión de Vehículos
 
 Una aplicación *full-stack* construida con **Node.js** y **Express** que implementa una API RESTful para la gestión de un inventario de vehículos. Este proyecto incluye el servidor *backend* (con almacenamiento en memoria basado en POO) y un cliente *frontend* estático que consume los servicios mediante `Fetch API`.
 
-## ✨ Características Principales
+##  Características Principales
 
 * **Servidor Express Modular:** Implementación de rutas RESTful estandarizadas con el framework web Express (v5.2.1).
 * **Arquitectura POO:** Lógica de negocio encapsulada en clases (`Vehiculo` e `Inventario`), promoviendo un código limpio y escalable.
@@ -10,14 +10,14 @@ Una aplicación *full-stack* construida con **Node.js** y **Express** que implem
 * **Cliente Frontend Integrado:** Interfaz web alojada en la carpeta `public` que permite interactuar visualmente con la API (Agregar, Listar, Buscar y Eliminar vehículos).
 * **Manejo de Errores y Códigos de Estado:** Respuestas HTTP adecuadas según la situación (e.g., `201 Created`, `400 Bad Request`, `404 Not Found`, `409 Conflict`).
 
-## 🛠️ Tecnologías y Herramientas
+##  Tecnologías y Herramientas
 
 * **Entorno de Ejecución:** Node.js
 * **Backend:** Express.js, CORS (Middlewares)
 * **Frontend:** HTML5, JavaScript Vanilla (ES6)
 * **Módulos:** Configurado con `"type": "module"` en `package.json` para uso de `import/export`.
 
-## 📡 Endpoints de la API
+##  Endpoints de la API
 
 La API expone los siguientes endpoints bajo la ruta base `http://localhost:3000`:
 
@@ -29,7 +29,7 @@ La API expone los siguientes endpoints bajo la ruta base `http://localhost:3000`
 | **POST** | `/vehiculo` | Registra un nuevo vehículo en el inventario. | `{ "placa": "", "marca": "", "modelo": "" }` |
 | **DELETE** | `/vehiculo/:placa` | Elimina un vehículo existente usando su placa. | N/A |
 
-## 📂 Arquitectura del Proyecto
+##  Arquitectura del Proyecto
 
 ```text
 api-Vehiculos/
@@ -42,7 +42,7 @@ api-Vehiculos/
 ├── server.js            # Punto de entrada de la aplicación Express
 └── package.json         # Configuración y dependencias del proyecto Node
 ```
-## ⚙️ Instalación y Uso Local
+##  Instalación y Uso Local
 Para correr este proyecto en tu entorno local, asegúrate de tener Node.js instalado.
 
 Clona el repositorio:
